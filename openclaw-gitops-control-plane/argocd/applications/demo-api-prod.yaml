@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-api-prod
+  namespace: argocd
+spec:
+  project: platform-apps
+  source:
+    repoURL: https://github.com/m-aboud/openclaw-gitops-control-plane.git
+    targetRevision: main
+    path: deploy/charts/demo-api
+    helm:
+      valueFiles:
+        - ../../environments/prod/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openclaw-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true

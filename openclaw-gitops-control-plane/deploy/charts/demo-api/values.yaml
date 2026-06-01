@@ -1,0 +1,31 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/m-aboud/openclaw-gitops-demo-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+environment: dev
+serviceAccount:
+  create: true
+  name: demo-api
+service:
+  type: ClusterIP
+  port: 80
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+networkPolicy:
+  enabled: true
+serviceMonitor:
+  enabled: true

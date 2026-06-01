@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-apps
+  namespace: argocd
+spec:
+  description: Restricted project for OpenClaw platform applications
+  sourceRepos:
+    - https://github.com/m-aboud/openclaw-gitops-control-plane.git
+  destinations:
+    - namespace: openclaw-dev
+      server: https://kubernetes.default.svc
+    - namespace: openclaw-staging
+      server: https://kubernetes.default.svc
+    - namespace: openclaw-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: deployer
+      description: CI deployment role with project-scoped sync permissions
+      policies:
+        - p, proj:platform-apps:deployer, applications, sync, platform-apps/*, allow

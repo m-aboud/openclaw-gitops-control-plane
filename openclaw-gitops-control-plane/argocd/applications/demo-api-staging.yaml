@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-api-staging
+  namespace: argocd
+spec:
+  project: platform-apps
+  source:
+    repoURL: https://github.com/m-aboud/openclaw-gitops-control-plane.git
+    targetRevision: main
+    path: deploy/charts/demo-api
+    helm:
+      valueFiles:
+        - ../../environments/staging/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openclaw-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
